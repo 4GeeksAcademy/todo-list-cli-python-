@@ -11,3 +11,6 @@ venv/
 
 # OS / editor
 .DS_Store
+
+# Datos generados por la app
+todos.csv

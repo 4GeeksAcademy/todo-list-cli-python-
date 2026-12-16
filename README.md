@@ -1,59 +1,61 @@
-# Python Hello
+# Todo List CLI en Python
 
-The most basic boilerplate to start a Python project at 4Geeks: start your very first Python project from scratch.
+Herramienta de terminal para que el equipo de operaciones gestione tareas pendientes: agregar, listar y eliminar tareas, y guardarlas en `todos.csv` para recuperarlas en otra sesión.
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/4GeeksAcademy/python-hello)
+Proyecto *Todo List CLI con Python* · 4Geeks Academy · módulo *Coding Fundamentals with Python*. Solo usa la librería estándar de Python.
 
-## Getting started
+## Uso
 
-### Option 1: Codespaces or Dev Container (recommended)
-
-Open this repository in GitHub Codespaces (or in VS Code with the Dev Containers extension). Everything is installed for you automatically:
-
-- Python 3.15
-- [uv](https://docs.astral.sh/uv/), the package and project manager
-- The 4Geeks Student extension and the Python extensions for VS Code
-
-### Option 2: Local setup
-
-Make sure you have Python 3.15 or newer installed. We strongly recommend [installing uv](https://docs.astral.sh/uv/getting-started/installation/), which can also install Python for you. Then run:
+Requisitos: Python 3.9 o superior. También se puede abrir en GitHub Codespaces, que configura el entorno automáticamente.
 
 ```bash
-$ uv sync
+python3 app.py    # inicia la aplicación
+python3 test.py   # ejecuta las pruebas
 ```
 
-## What to do next?
+```
+=== Lista de tareas ===
 
-Open the `main.py` file and start writing your code.
+Elige una opción:
+  1. Agregar una tarea
+  2. Eliminar una tarea
+  3. Ver la lista de tareas
+  4. Guardar las tareas en todos.csv
+  5. Cargar las tareas desde todos.csv
+  6. Salir
 
-Execute your code by typing the following command on your terminal:
+Opción: 3
+1. Llamar al proveedor
+2. Revisar el inventario
+3. Enviar factura a cliente
 
-```bash
-$ uv run main.py
+Opción: 2
+¿Qué número de tarea quieres eliminar? 2
+Tarea eliminada: Revisar el inventario
+
+Opción: 4
+Se guardaron 2 tareas en todos.csv.
 ```
 
-You can create and include as many Python files (a.k.a. modules) as you want using `import` statements.
+## Requisitos del proyecto
 
-### Installing packages
+| Requisito | Implementación en [`app.py`](app.py) |
+| --- | --- |
+| Agregar una tarea por título | `add_one_task(title)`: la añade al final de la lista; rechaza títulos vacíos |
+| Mostrar las tareas con su posición | `print_list()`: lista numerada desde 1, en orden de llegada |
+| Eliminar una tarea por su posición | `delete_task(number_to_delete)`: acepta el número como entero o texto; avisa si la posición no existe |
+| Guardar en `todos.csv` | `save_todos()`: CSV con cabecera `title` y una tarea por fila (admite comas, comillas y acentos) |
+| Cargar desde `todos.csv` | `load_todos()`: sustituye la lista en memoria por la guardada |
+| Agregar tantas tareas como haga falta y usarlo todo desde la terminal | Menú en bucle hasta elegir "Salir"; las entradas no válidas muestran un aviso sin cerrar el programa |
 
-```bash
-$ uv add requests
-```
+Editar tareas queda fuera del alcance: se elimina y se vuelve a crear.
 
-This adds the package to `pyproject.toml` and `uv.lock`, so anyone who clones your project gets the same versions with `uv sync`.
+## Pruebas
 
-## Alternative: using pip
+[`test.py`](test.py) usa `unittest` y cubre cada función y el flujo completo del menú (crear, listar, eliminar, guardar y cargar), con entradas no válidas y archivos temporales, sin tocar tu `todos.csv`.
 
-If you prefer not to use uv, you can work with the standard `venv` and `pip` tools:
+## Decisiones
 
-```bash
-$ python3 -m venv .venv
-$ source .venv/bin/activate      # On Windows: .venv\Scripts\activate
-$ python3 main.py
-```
-
-To install a package, run `pip install requests`, and remember to add it to the `dependencies` list in `pyproject.toml` so your project keeps track of it.
-
-### Contributors
-
-This template was built as part of the [4Geeks Python Resources](https://4geeks.com/technology/python) for learning at [4Geeks.com](https://4geeks.com) by [Alejandro Sanchez](https://twitter.com/alesanchezr) and [many other contributors](https://github.com/4GeeksAcademy/python-hello/graphs/contributors).
+- **Lista en memoria única.** Las funciones modifican `todos` en el sitio (`append`, `pop`, `todos[:] = …`), sin usar `global`.
+- **Errores separados de la interfaz.** Las funciones lanzan `ValueError`, `IndexError` o `FileNotFoundError`, y el menú los convierte en mensajes claros. Así son fáciles de probar y reutilizar.
+- **`todos.csv` no se sube al repositorio** (está en `.gitignore`), porque son datos de cada usuario.

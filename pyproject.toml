@@ -1,7 +1,7 @@
 [project]
-name = "python-hello"
+name = "todo-list-cli-python"
 version = "0.1.0"
-description = "4Geeks Academy Python starter template"
+description = "Lista de tareas para la terminal con guardado en CSV"
 readme = "README.md"
-requires-python = ">=3.15"
+requires-python = ">=3.9"
 dependencies = []
